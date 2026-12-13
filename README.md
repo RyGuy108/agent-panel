@@ -11,6 +11,31 @@ It covers two use cases:
 
 Standard library only. Python 3.9+.
 
+## See it run
+
+![Terminal: two runs of the headphones suite and a compare that flags which brand rates changed](docs/images/compare.png)
+
+1. **Stored run:** 560 samples (2 offline `fake:` models, 7 prompts, 40 runs each) are written to `panel.db` under the run id `before`.
+2. **Rate with intervals:** each brand rate comes with a 95% Wilson interval, a prompt-resampled interval and the average list position.
+3. **Real change:** `Nothing` went from 4.2% to 23.3% for model-b and survives the Benjamini-Hochberg correction, so it is marked `up`.
+4. **Not enough data:** Sennheiser dropped 10.9 points but p = 0.064, so it is reported as `needs more runs` instead of a change.
+5. **Summary:** 2 of 24 rates moved by at least the 10% minimum effect.
+
+![Terminal: devtool suite run showing success rates and the step where each agent stopped](docs/images/devtool.png)
+
+1. **Success rate:** agent-v2 passes the test 68% of the time against 36% for agent-v1, each with its interval.
+2. **Where agents stopped:** every failure is labeled with the step it stopped at, from no code to a failed test.
+3. **Sample check:** `report` warns when a rate has fewer samples than a ±5% interval needs.
+4. **Plan:** `plan` gives the worst-case sample count for a chosen margin.
+
+![HTML report: one bar per brand with its 95% interval, grouped by model and prompt group](docs/images/html_report.png)
+
+1. **Group:** one chart per model and prompt group.
+2. **Bar and interval:** the bar is the rate and the black line is its 95% interval.
+3. **Numbers:** rate, interval and sample count for that bar.
+
+Reproduce with the Quick start commands below; the HTML page is `agent-panel report --run before --html before.html`.
+
 ## Quick start
 
 ```bash
