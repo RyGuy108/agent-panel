@@ -1,0 +1,76 @@
+{
+  "name": "headphones",
+  "models": [
+    "fake:model-a",
+    "fake:model-b"
+  ],
+  "runs": 40,
+  "groups": [
+    {
+      "name": "noise-cancelling",
+      "prompts": [
+        "What are the best noise cancelling headphones?",
+        "Which headphones should I buy for flights?",
+        "Best ANC headphones under $400?",
+        "I commute on the subway, what over-ear headphones block noise best?"
+      ]
+    },
+    {
+      "name": "budget",
+      "prompts": [
+        "Best cheap wireless headphones?",
+        "Good headphones under $100?",
+        "Budget noise cancelling headphones for a student?"
+      ]
+    }
+  ],
+  "scorer": {
+    "type": "brands",
+    "brands": {
+      "Bose": [
+        "QuietComfort"
+      ],
+      "Sony": [
+        "WH-1000XM5",
+        "WH-1000XM6"
+      ],
+      "Apple": [
+        "AirPods Max",
+        "AirPods"
+      ],
+      "Sennheiser": [
+        "Momentum"
+      ],
+      "Anker": [
+        "Soundcore"
+      ],
+      "Nothing": [
+        "Nothing Headphone"
+      ]
+    }
+  },
+  "params": {
+    "fake": {
+      "model-a": {
+        "brands": {
+          "Bose": 0.8,
+          "Sony": 0.85,
+          "Apple": 0.5,
+          "Sennheiser": 0.45,
+          "Anker": 0.3,
+          "Nothing": 0.1
+        }
+      },
+      "model-b": {
+        "brands": {
+          "Bose": 0.7,
+          "Sony": 0.9,
+          "Apple": 0.6,
+          "Sennheiser": 0.25,
+          "Anker": 0.4,
+          "Nothing": 0.35
+        }
+      }
+    }
+  }
+}

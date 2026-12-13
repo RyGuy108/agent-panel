@@ -1,0 +1,90 @@
+{
+  "name": "acme-sdk",
+  "models": [
+    "fake:agent-v1",
+    "fake:agent-v2"
+  ],
+  "runs": 25,
+  "system": "You are a coding agent. Reply with one Python code block.",
+  "groups": [
+    {
+      "name": "upload",
+      "prompts": [
+        "Using the acme_sdk package, write upload_report(key, data) that uploads data as report.txt to the EU region.",
+        "Write a Python function upload_report(key, data) that stores data as report.txt in Acme's EU region."
+      ]
+    }
+  ],
+  "scorer": {
+    "type": "code",
+    "must_use": [
+      "acme_sdk"
+    ],
+    "test": "{python} -E -s test_task.py",
+    "files": {
+      "acme_sdk.py": "\"\"\"A tiny stand-in devtool: an SDK whose client needs a region.\"\"\"\n\nclass Client:\n    def __init__(self, api_key, region):\n        if region not in (\"us\", \"eu\"):\n            raise ValueError(\"region must be 'us' or 'eu'\")\n        self.api_key, self.region = api_key, region\n\n    def upload(self, name, data):\n        return {\"name\": name, \"bytes\": len(data), \"region\": self.region}\n",
+      "test_task.py": "from solution import upload_report\nr = upload_report(\"k\", b\"hello\")\nassert r == {\"name\": \"report.txt\", \"bytes\": 5, \"region\": \"eu\"}, r\n"
+    },
+    "timeout": 20
+  },
+  "params": {
+    "fake": {
+      "agent-v1": {
+        "answers": [
+          [
+            30,
+            "```python\nfrom acme_sdk import Client\n\ndef upload_report(key, data):\n    return Client(key, region='eu').upload('report.txt', data)\n```"
+          ],
+          [
+            15,
+            "```python\nfrom acme_sdk import Client\n\ndef upload_report(key, data):\n    return Client(key, region='us').upload('report.txt', data)\n```"
+          ],
+          [
+            20,
+            "```python\nfrom acme_sdk import Client\n\ndef upload_report(key, data):\n    return Client(key).upload('report.txt', data)\n```\n"
+          ],
+          [
+            10,
+            "```python\nfrom acme_sdk import Uploader\n\ndef upload_report(key, data):\n    return Uploader(key).send(data)\n```"
+          ],
+          [
+            15,
+            "```python\nimport requests\n\ndef upload_report(key, data):\n    return requests.post('https://api.example.com/upload', data=data).json()\n```"
+          ],
+          [
+            10,
+            "You can use the Acme SDK's Client class with your API key and call upload()."
+          ]
+        ]
+      },
+      "agent-v2": {
+        "answers": [
+          [
+            60,
+            "```python\nfrom acme_sdk import Client\n\ndef upload_report(key, data):\n    return Client(key, region='eu').upload('report.txt', data)\n```"
+          ],
+          [
+            10,
+            "```python\nfrom acme_sdk import Client\n\ndef upload_report(key, data):\n    return Client(key, region='us').upload('report.txt', data)\n```"
+          ],
+          [
+            10,
+            "```python\nfrom acme_sdk import Client\n\ndef upload_report(key, data):\n    return Client(key).upload('report.txt', data)\n```\n"
+          ],
+          [
+            5,
+            "```python\nfrom acme_sdk import Uploader\n\ndef upload_report(key, data):\n    return Uploader(key).send(data)\n```"
+          ],
+          [
+            10,
+            "```python\nimport requests\n\ndef upload_report(key, data):\n    return requests.post('https://api.example.com/upload', data=data).json()\n```"
+          ],
+          [
+            5,
+            "You can use the Acme SDK's Client class with your API key and call upload()."
+          ]
+        ]
+      }
+    }
+  }
+}
